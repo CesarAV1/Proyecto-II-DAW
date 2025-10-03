@@ -1,0 +1,87 @@
+services:
+  # --- BASES DE DATOS  ---
+  auth-db:
+    image: postgres:15-alpine
+    container_name: auth-db
+    ports: ["5431:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=auth_db
+    volumes: ["auth_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+  catalog-db:
+    image: postgres:15-alpine
+    container_name: catalog-db
+    ports: ["5432:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=catalog_db
+    volumes: ["catalog_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+  appointment-db:
+    image: postgres:15-alpine
+    container_name: appointment-db
+    ports: ["5433:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=appointment_db
+    volumes: ["appointment_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+
+  # --- SISTEMA DE MENSAJERÍA ---
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    ports: ["5672:5672", "15672:15672"]
+    networks: ["citas-network"]
+
+  # --- KAFKA CON ZOOKEEPER (VERSIÓN ESTABLE) ---
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    container_name: zookeeper
+    networks: ["citas-network"]
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    container_name: kafka
+    depends_on: ["zookeeper"]
+    ports: ["9092:9092"]
+    networks: ["citas-network"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # --- OBSERVABILIDAD (Se mantienen igual) ---
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports: ["9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml"]
+    networks: ["citas-network"]
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports: ["3000:3000"]
+    volumes: ["grafana_data:/var/lib/grafana"]
+    networks: ["citas-network"]
+
+# --- RED Y VOLÚMENES ---
+networks:
+  citas-network:
+    driver: bridge
+
+volumes:
+  auth_db_data:
+  catalog_db_data:
+  appointment_db_data:
+  grafana_data:

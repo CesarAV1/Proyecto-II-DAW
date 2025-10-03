@@ -1,0 +1,65 @@
+package com.cibertec.appointmentservice.controller;
+
+import com.cibertec.appointmentservice.entity.Appointment;
+import com.cibertec.appointmentservice.service.AppointmentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/appointments")
+public class AppointmentController {
+
+    @Autowired
+    private AppointmentService appointmentService;
+
+    @GetMapping
+    public ResponseEntity<List<Appointment>> listAll() {
+        return ResponseEntity.ok(appointmentService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Appointment> getById(@PathVariable("id") Integer id) {
+        return appointmentService.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/patient/{patientId}")
+    public ResponseEntity<List<Appointment>> listByPatientId(@PathVariable("patientId") Integer patientId) {
+        return ResponseEntity.ok(appointmentService.findByPatientId(patientId));
+    }
+
+    @GetMapping("/doctor/{doctorId}")
+    public ResponseEntity<List<Appointment>> listByDoctorId(@PathVariable("doctorId") Integer doctorId) {
+        return ResponseEntity.ok(appointmentService.findByDoctorId(doctorId));
+    }
+
+    @PostMapping
+    public ResponseEntity<Appointment> create(@RequestBody Appointment appointment) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(appointmentService.save(appointment));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Appointment> update(@PathVariable("id") Integer id, @RequestBody Appointment appointment) {
+        return appointmentService.findById(id)
+                .map(existingAppointment -> {
+                    appointment.setId(id);
+                    return ResponseEntity.ok(appointmentService.save(appointment));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable("id") Integer id) {
+        return appointmentService.findById(id)
+                .map(appointment -> {
+                    appointmentService.deleteById(id);
+                    return ResponseEntity.ok().<Void>build();
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+}
