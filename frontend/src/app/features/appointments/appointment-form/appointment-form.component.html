@@ -1,0 +1,87 @@
+<div class="appointment-form-container">
+  <div class="form-card">
+    <h2>Agendar Nueva Cita</h2>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #appointmentForm="ngForm">
+
+      <div class="form-group">
+        <label for="specialty">Especialidad</label>
+        <select
+          id="specialty"
+          name="specialty"
+          [(ngModel)]="selectedSpecialtyId"
+          (change)="onSpecialtyChange()"
+          required
+          class="form-control">
+          <option [ngValue]="null">Seleccione una especialidad</option>
+          <option *ngFor="let specialty of specialties" [ngValue]="specialty.id">
+            {{ specialty.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedSpecialtyId">
+        <label for="doctor">Doctor</label>
+        <select
+          id="doctor"
+          name="doctor"
+          [(ngModel)]="selectedDoctorId"
+          (change)="onDoctorChange()"
+          required
+          class="form-control">
+          <option [ngValue]="null">Seleccione un doctor</option>
+          <option *ngFor="let doctor of doctors" [ngValue]="doctor.id">
+            Dr. {{ doctor.firstName }} {{ doctor.lastName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="schedules-info" *ngIf="selectedDoctorId && schedules.length > 0">
+        <h4>Horarios disponibles:</h4>
+        <div class="schedule-list">
+          <div *ngFor="let schedule of schedules" class="schedule-item">
+            <span class="day">{{ getDayName(schedule.dayOfWeek) }}</span>
+            <span class="time">{{ schedule.startTime }} - {{ schedule.endTime }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="selectedDoctorId">
+        <label for="date">Fecha</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          [(ngModel)]="selectedDate"
+          required
+          class="form-control">
+      </div>
+
+      <div class="form-group" *ngIf="selectedDate">
+        <label for="time">Hora</label>
+        <input
+          type="time"
+          id="time"
+          name="time"
+          [(ngModel)]="selectedTime"
+          required
+          class="form-control">
+      </div>
+
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="!appointmentForm.valid || isLoading">
+        {{ isLoading ? 'Creando...' : 'Agendar Cita' }}
+      </button>
+    </form>
+  </div>
+</div>

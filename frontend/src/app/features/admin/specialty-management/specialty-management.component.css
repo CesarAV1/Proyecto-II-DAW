@@ -1,0 +1,155 @@
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+}
+
+.container {
+  padding: 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: #333;
+}
+
+.page-header p {
+  font-size: 16px;
+  color: #888;
+  margin: 0;
+}
+
+/* --- Layout Principal de 2 Columnas --- */
+.management-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.form-container,
+.list-container {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.form-container h2,
+.list-container h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* --- Columna Izquierda: Formulario --- */
+.specialty-form .form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- Columna Derecha: Lista --- */
+.specialty-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.specialty-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.btn-icon.edit { color: #007bff; }
+.btn-icon.edit:hover { background-color: #e7f3ff; }
+
+.btn-icon.delete { color: #dc3545; }
+.btn-icon.delete:hover { background-color: #f8d7da; }
+
+.no-items {
+  text-align: center;
+  padding: 20px;
+  color: #6c757d;
+}
+
+/* --- Botones --- */
+.btn-primary, .btn-secondary {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  margin-left: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #dd1313;
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: #a91331;
+}
+
+/* --- 1. AÑADIR BLOQUE DE RESPONSIVIDAD --- */
+@media (max-width: 968px) {
+  .management-layout {
+    grid-template-columns: 1fr; /* Cambia a una sola columna */
+  }
+}

@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* El selector :host se refiere al propio componente (en este caso, <app-login>) */
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block; /* Asegura que el componente pueda tener dimensiones */
+  height: 100vh; /* Ocupa el 100% de la altura de la pantalla */
+  background-color: #f0f2f5; /* Un fondo gris muy claro */
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.card-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 10px;
+}
+
+.card-header p {
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 90%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-login:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.card-footer p {
+  font-size: 14px;
+  color: #666;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Animación de entrada para la tarjeta */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Estilo para el input cuando es inválido */
+.form-group input.is-invalid {
+  border-color: #dc3545; /* Un color rojo estándar para errores */
+}
+
+.form-group input.is-invalid:focus {
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25); /* Sombra de foco en rojo */
+}
+
+/* Contenedor para los mensajes de error debajo del input */
+.error-container {
+  min-height: 20px; /* Evita que el layout "salte" cuando aparece el mensaje */
+  margin-top: 4px;
+}
+
+/* Estilo para el texto del mensaje de error */
+.error-text {
+  color: #dc3545;
+  font-size: 12px;
+}
+
+/* Estilo para el mensaje de error general del formulario (ej. credenciales incorrectas) */
+.error-message-submit {
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> 13788e3262e1c74438983c5f6f2a85c6248e6562

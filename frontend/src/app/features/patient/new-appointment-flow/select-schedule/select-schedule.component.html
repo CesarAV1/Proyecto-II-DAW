@@ -1,0 +1,75 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Seleccionar Fecha y Horario</h1>
+    <p>Elige un espacio disponible en la agenda del especialista.</p>
+  </div>
+  <div class="schedule-layout">
+    <div class="left-column">
+      <div *ngIf="doctor$ | async as doctor" class="doctor-summary-card">
+        <div class="doctor-avatar">
+          <span>{{ doctor.firstName.charAt(0) }}{{ doctor.lastName.charAt(0) }}</span>
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">Dr. {{ doctor.firstName }} {{ doctor.lastName }}</h3>
+          <p class="doctor-specialty">{{ doctor.specialty.name }}</p>
+        </div>
+      </div>
+      <button class="btn-secondary btn-back" (click)="goBack()">
+        <svg xmlns="http://www.w.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Volver a la búsqueda</span>
+      </button>
+    </div>
+
+    <div class="right-column">
+      <div class="calendar-container">
+        <h3>Selecciona una fecha</h3>
+        
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha de la cita</mat-label>
+          <input matInput [matDatepicker]="picker" [value]="selectedDate" (dateChange)="updateScheduleForDate($event.value!)">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="slots-container">
+        <h3>Horarios disponibles</h3>
+        <div *ngIf="timeSlots$ | async as timeSlots; else loadingSchedules">
+          <div *ngIf="timeSlots.length > 0; else noSchedules" class="slots-grid">
+            <button 
+              *ngFor="let time of timeSlots" 
+              class="slot-btn"
+              (click)="selectTime(time)"
+              [class.active]="time === selectedTime">
+              {{ time }}
+            </button>
+          </div>
+        </div>
+        <ng-template #loadingSchedules><p>Cargando horarios...</p></ng-template>
+        <ng-template #noSchedules><p>No hay horarios disponibles para este doctor en la fecha seleccionada.</p></ng-template>
+      </div>
+      
+      <div class="actions-footer">
+        <button class="btn-primary" [disabled]="!selectedTime" (click)="openConfirmModal()">Siguiente: Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-modal [isVisible]="isConfirmModalVisible" (close)="closeConfirmModal()">
+  <h2 modal-title>Confirmar Cita</h2>
+  <div modal-body *ngIf="doctor$ | async as doctor">
+    <p>Estás a punto de agendar la siguiente cita:</p>
+    <ul>
+      <li><strong>Médico:</strong> Dr. {{ doctor.firstName }} {{ doctor.lastName }}</li>
+      <li><strong>Especialidad:</strong> {{ doctor.specialty.name }}</li>
+      <li><strong>Fecha:</strong> {{ selectedDate | date:'fullDate':'':'es-PE' }}</li>
+      <li><strong>Hora:</strong> {{ selectedTime }}</li>
+    </ul>
+    <p>¿Deseas confirmar?</p>
+  </div>
+  <div modal-footer>
+    <button class="btn-secondary" (click)="closeConfirmModal()">Cancelar</button>
+    <button class="btn-primary" (click)="confirmAppointment()">Confirmar Cita</button>
+  </div>
+</app-modal>

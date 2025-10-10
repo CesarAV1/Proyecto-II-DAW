@@ -1,0 +1,58 @@
+<div class="appointments-container">
+  <div class="header">
+    <h1>Mis Citas Médicas</h1>
+    <button class="btn-new" (click)="navigateToNewAppointment()">
+      + Nueva Cita
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    Cargando citas...
+  </div>
+
+  <div *ngIf="!isLoading && appointments.length === 0" class="empty-state">
+    <p>No tienes citas agendadas</p>
+    <button class="btn-primary" (click)="navigateToNewAppointment()">
+      Agendar mi primera cita
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && appointments.length > 0" class="appointments-grid">
+    <div *ngFor="let appointment of appointments" class="appointment-card">
+      <div class="card-header">
+        <span class="status-badge" [ngClass]="getStatusClass(appointment.status)">
+          {{ getStatusLabel(appointment.status) }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ getDoctorName(appointment.doctorId) }}</h3>
+
+        <div class="appointment-details">
+          <div class="detail-item">
+            <span class="icon">📅</span>
+            <span>{{ appointment.date }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="icon">🕐</span>
+            <span>{{ appointment.time }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button
+          class="btn-cancel"
+          (click)="deleteAppointment(appointment.id)"
+          *ngIf="appointment.status === 'PENDING'">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

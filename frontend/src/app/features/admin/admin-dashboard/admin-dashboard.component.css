@@ -1,0 +1,87 @@
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+}
+
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: #333;
+}
+
+.dashboard-header p {
+  font-size: 16px;
+  color: #888;
+  margin: 0;
+}
+
+/* --- Cuadrícula de Tarjetas de Estadísticas --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Colores para cada tipo de tarjeta */
+.card-icon.users {
+  background-color: #007bff; /* Azul */
+}
+.card-icon.doctors {
+  background-color: #28a745; /* Verde */
+}
+.card-icon.appointments {
+  background-color: #ffc107; /* Amarillo */
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+}
+
+.card-title {
+  font-size: 14px;
+  color: #666;
+}
