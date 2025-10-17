@@ -147,4 +147,12 @@ export class UserManagementComponent implements OnInit {
     if (!roles || roles.length === 0) return 'N/A';
     return roles.map(role => role.name.replace('ROLE_', '')).join(', ');
   }
+
+  getAvatarColor(id: number): string {
+    const palette = [
+      '#4dabf7', '#69db7c', '#ffd43b', '#ffa94d', '#b197fc', '#63e6be', '#ff8787', '#74c0fc'
+    ];
+    if (id === null || id === undefined) return palette[0];
+    return palette[Math.abs(id) % palette.length];
+  }
 }

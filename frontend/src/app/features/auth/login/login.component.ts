@@ -7,7 +7,6 @@ import { AuthService } from '../../../core/services/auth.service';
 import { AlertService } from '../../../core/services/alert.service';
 
 @Component({
-  // ... (selector, imports, etc. se mantienen igual)
   selector: 'app-login',
   standalone: true,
   imports: [ CommonModule, ReactiveFormsModule, RouterLink ],
@@ -45,7 +44,7 @@ export class LoginComponent implements OnInit {
     this.authService.login(credentials).subscribe({
       next: () => {
         this.alertService.success('¡Inicio de sesión exitoso!');
-        
+
         const userDetails = this.authService.getUserDetails();
         if (userDetails && userDetails.roles) {
           if (userDetails.roles.includes('ROLE_ADMIN')) {
@@ -56,7 +55,6 @@ export class LoginComponent implements OnInit {
             this.router.navigate(['/patient-dashboard']);
           }
         } else {
-          //en caso de que no se obtengan roles, por defecto se redirige al dashboard de paciente
           this.router.navigate(['/patient-dashboard']);
         }
       },

@@ -16,6 +16,7 @@ import { SpecialtyManagementComponent } from "./features/admin/specialty-managem
 import { DoctorManagementComponent } from "./features/admin/doctor-management/doctor-management.component"
 import { UserManagementComponent } from "./features/admin/user-management/user-management.component"
 import { HomeComponent } from "./features/home/home.component"
+import { PatientProfileComponent } from "./features/patient/patient-profile/patient-profile.component"
 
 export const routes: Routes = [
   {
@@ -42,6 +43,11 @@ export const routes: Routes = [
       {
         path: "",
         component: PatientDashboardComponent,
+      },
+
+      {
+        path: "profile",
+        component: PatientProfileComponent,
       },
 
       {

@@ -4,65 +4,108 @@
 }
 
 .container {
-  padding: 20px;
+  padding: 32px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
+/* --- Header Mejorado --- */
 .page-header {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 40px;
 }
 
-.page-header h1 {
-  font-size: 28px;
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.header-text h1 {
+  font-size: 32px;
   font-weight: 700;
-  margin: 0 0 5px;
+  margin: 0 0 8px;
   color: #1a1a1a;
+  letter-spacing: -0.5px;
 }
 
-.page-header p {
+.header-text p {
   font-size: 15px;
   color: #666;
   margin: 0;
+  line-height: 1.5;
 }
 
-/* --- Layout Principal de 2 Columnas --- */
+.header-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* --- Layout Principal --- */
 .management-layout {
   display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 30px;
+  grid-template-columns: 420px 1fr;
+  gap: 32px;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .form-container,
 .list-container {
   background-color: #fff;
   border: 1px solid #e8e8e8;
-  border-radius: 10px;
-  padding: 28px;
+  border-radius: 12px;
+  padding: 32px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .form-container:hover,
 .list-container:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-color: #d8d8d8;
 }
 
-.form-container h2,
-.list-container h2 {
-  font-size: 18px;
+/* --- Form Header --- */
+.form-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f5f5f5;
+}
+
+.form-header h2 {
+  font-size: 20px;
   font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #f0f0f0;
+  margin: 0 0 6px;
   color: #1a1a1a;
 }
 
+.form-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
 /* --- Formulario --- */
+.doctor-form {
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
 .doctor-form .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .form-group label {
@@ -78,13 +121,15 @@
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 11px 14px;
+  max-width: 100%;
+  padding: 12px 14px;
   border: 1.5px solid #ddd;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 14px;
   font-family: "Poppins", sans-serif;
   transition: all 0.3s ease;
   background-color: #fafafa;
+  box-sizing: border-box;
 }
 
 .form-group input:focus,
@@ -101,7 +146,40 @@
   background-color: #fff5f5;
 }
 
+.error-message {
+  display: block;
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
 /* --- Tabla de Médicos --- */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f5f5f5;
+}
+
+.list-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.doctors-count {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .table-responsive {
   overflow-x: auto;
 }
@@ -109,12 +187,12 @@
 .doctors-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 500px;
+  min-width: 600px;
 }
 
 .doctors-table th,
 .doctors-table td {
-  padding: 14px 15px;
+  padding: 16px 14px;
   text-align: left;
   border-bottom: 1px solid #f0f0f0;
 }
@@ -140,7 +218,7 @@
   border-bottom: none;
 }
 
-/* Added doctor info styling with avatar */
+/* --- Doctor Info --- */
 .doctor-info {
   display: flex;
   align-items: center;
@@ -148,50 +226,72 @@
 }
 
 .doctor-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #007bff, #0056b3);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   flex-shrink: 0;
+}
+
+.doctor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .doctor-name {
   font-weight: 600;
   color: #1a1a1a;
+  font-size: 14px;
+}
+
+.doctor-id {
+  font-size: 12px;
+  color: #999;
 }
 
 .specialty-badge {
   display: inline-block;
   background-color: #e7f3ff;
   color: #007bff;
-  padding: 5px 12px;
-  border-radius: 20px;
+  padding: 6px 12px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
 }
 
-.email-cell {
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-info .email {
   font-size: 13px;
   color: #666;
+}
+
+.actions-cell {
+  text-align: right;
 }
 
 .item-actions {
   display: flex;
   gap: 8px;
+  justify-content: flex-end;
 }
 
 .btn-icon {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 6px;
-  border-radius: 6px;
+  padding: 8px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -219,29 +319,52 @@
   background-color: #ffe7e7;
 }
 
-.no-items-row td {
+/* --- Empty State --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
   text-align: center;
-  padding: 30px 20px;
   color: #999;
-  font-style: italic;
 }
 
-.loading-row {
-  text-align: center;
-  padding: 30px 20px;
+.empty-state svg {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #666;
+}
+
+.empty-state span {
+  font-size: 13px;
+  color: #999;
+}
+
+/* --- Loading State --- */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
   color: #666;
 }
 
 .spinner {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border: 2px solid #f3f3f3;
   border-top: 2px solid #007bff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
-  margin-right: 8px;
-  vertical-align: middle;
 }
 
 @keyframes spin {
@@ -257,26 +380,28 @@
 .btn-primary,
 .btn-secondary,
 .btn-danger {
-  padding: 11px 22px;
+  padding: 12px 24px;
   font-size: 14px;
   font-weight: 600;
-  border-radius: 7px;
+  border-radius: 8px;
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 
 .btn-primary {
-  background-color: #007bff;
+  background: linear-gradient(135deg, #007bff, #0056b3);
   color: white;
+  width: 100%;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #0056b3;
   box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  transform: translateY(-2px);
 }
 
 .btn-primary:disabled {
@@ -284,13 +409,17 @@
   cursor: not-allowed;
 }
 
+.btn-block {
+  width: 100%;
+}
+
 .btn-secondary {
-  background-color: #6c757d;
-  color: white;
+  background-color: #f0f0f0;
+  color: #333;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #5a6268;
+  background-color: #e0e0e0;
 }
 
 .btn-secondary:disabled {
@@ -331,13 +460,148 @@
 }
 
 .warning-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   color: #dc3545;
   font-weight: 500;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-size: 14px;
 }
 
-/* --- RESPONSIVIDAD --- */
-@media (max-width: 1024px) {
+.warning-text svg {
+  flex-shrink: 0;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Enhanced modal styling for edit and delete modals */
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.modal-header svg {
+  color: #007bff;
+  flex-shrink: 0;
+}
+
+.modal-header-danger svg {
+  color: #dc3545;
+}
+
+.edit-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.edit-form .form-group {
+  margin-bottom: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.edit-form .form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.edit-form .form-group input,
+.edit-form .form-group select {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+.edit-form .form-group input:focus,
+.edit-form .form-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.edit-form .form-group input.error,
+.edit-form .form-group select.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.form-hint {
+  display: block;
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.delete-confirmation {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.confirmation-text {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.doctor-preview {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe7e7 100%);
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doctor-preview strong {
+  font-size: 16px;
+  color: #dc3545;
+}
+
+.doctor-specialty {
+  font-size: 13px;
+  color: #999;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 1200px) {
   .management-layout {
     grid-template-columns: 1fr;
   }
@@ -345,12 +609,16 @@
 
 @media (max-width: 768px) {
   .container {
-    padding: 15px;
+    padding: 20px 16px;
+  }
+
+  .header-content {
+    flex-direction: column;
   }
 
   .form-container,
   .list-container {
-    padding: 20px;
+    padding: 24px;
   }
 
   .doctors-table {
@@ -359,6 +627,6 @@
 
   .doctors-table th,
   .doctors-table td {
-    padding: 10px 8px;
+    padding: 12px 10px;
   }
 }

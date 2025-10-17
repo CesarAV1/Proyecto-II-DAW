@@ -46,7 +46,7 @@
 
 .form-container:hover,
 .list-container:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.08);
 }
 
 .form-container h2,
@@ -63,6 +63,8 @@
 /* --- Formulario --- */
 .specialty-form .form-group {
   margin-bottom: 18px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .form-group label {
@@ -77,6 +79,7 @@
 
 .form-group input {
   width: 100%;
+  max-width: 100%;
   padding: 11px 14px;
   border: 1.5px solid #ddd;
   border-radius: 7px;
@@ -84,6 +87,7 @@
   font-family: "Poppins", sans-serif;
   transition: all 0.3s ease;
   background-color: #fafafa;
+  box-sizing: border-box;
 }
 
 .form-group input:focus {
@@ -96,6 +100,102 @@
 .form-group input.error {
   border-color: #dc3545;
   background-color: #fff5f5;
+}
+
+/* Enhanced modal styling for edit and delete modals */
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.modal-header svg {
+  color: #007bff;
+  flex-shrink: 0;
+}
+
+.modal-header-danger svg {
+  color: #dc3545;
+}
+
+.edit-form .form-group {
+  margin-bottom: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.edit-form .form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.edit-form .form-group input {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+.edit-form .form-group input:focus {
+  outline: none;
+  border-color: #007bff;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.edit-form .form-group input.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.form-hint {
+  display: block;
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.delete-confirmation {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.confirmation-text {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.specialty-preview {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe7e7 100%);
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  font-size: 16px;
+  color: #dc3545;
 }
 
 /* --- Lista de Especialidades --- */
@@ -265,12 +365,12 @@
 }
 
 .btn-secondary {
-  background-color: #6c757d;
-  color: white;
+  background-color: #f0f0f0;
+  color: #333;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #5a6268;
+  background-color: #e0e0e0;
 }
 
 .btn-secondary:disabled {
@@ -311,9 +411,27 @@
 }
 
 .warning-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   color: #dc3545;
   font-weight: 500;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.warning-text svg {
+  flex-shrink: 0;
+}
+
+/* Enhanced modal footer buttons with icons */
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
 }
 
 /* --- RESPONSIVIDAD --- */

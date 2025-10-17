@@ -1,19 +1,41 @@
 <!-- Header Navigation -->
 <header class="navbar">
   <div class="navbar-container">
-    <div class="logo-section">
+    <!-- Made logo clickable to navigate to home -->
+    <a routerLink="/" class="logo-section">
       <div class="logo-icon">M</div>
       <span class="logo-text">MediCitas</span>
-    </div>
+    </a>
 
     <nav class="nav-links">
       <a href="#specialties" class="nav-link">Especialidades</a>
       <a href="#doctors" class="nav-link">Médicos</a>
       <a href="#contact" class="nav-link">Contacto</a>
-      <a routerLink="/login" class="nav-link">Iniciar Sesión</a>
+      <!-- Show user menu if logged in, otherwise show login link -->
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/login" class="nav-link">Iniciar Sesión</a>
+      </ng-container>
+      <ng-container *ngIf="isLoggedIn">
+        <div class="user-menu-container">
+          <button class="user-menu-toggle" (click)="toggleUserMenu()">
+            <span class="user-name-text">{{ userName }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="user-dropdown" [class.active]="isUserMenuOpen">
+            <a routerLink="/patient-dashboard/profile" class="user-dropdown-item">Perfil</a>
+            <div class="user-dropdown-divider"></div>
+            <button class="user-dropdown-item" (click)="logout()">Cerrar Sesión</button>
+          </div>
+        </div>
+      </ng-container>
     </nav>
 
-    <button class="btn-schedule" (click)="scheduleAppointment()">Agendar Cita</button>
+    <!-- Changed button text and behavior based on login status -->
+    <button class="btn-schedule" (click)="scheduleAppointment()">
+      {{ isLoggedIn ? 'Agendar Cita' : 'Agendar Cita' }}
+    </button>
   </div>
 </header>
 

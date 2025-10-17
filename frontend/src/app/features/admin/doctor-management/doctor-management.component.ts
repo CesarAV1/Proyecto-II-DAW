@@ -15,7 +15,7 @@ import { AuthService } from "../../../core/services/auth.service"
   imports: [CommonModule, ReactiveFormsModule, ModalComponent],
   templateUrl: "./doctor-management.component.html",
   styleUrls: ["./doctor-management.component.css"],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Default,
 })
 export class DoctorManagementComponent implements OnInit {
   doctors$!: Observable<Doctor[]>
@@ -75,8 +75,10 @@ export class DoctorManagementComponent implements OnInit {
       .subscribe({
         next: () => {
           this.alertService.success("Médico registrado exitosamente.")
-          this.doctorForm.reset()
-          this.refreshDoctors$.next()
+          // Recargar la página para mostrar los cambios
+          setTimeout(() => {
+            window.location.reload()
+          }, 1000)
         },
         error: (err) => {
           this.alertService.error(err.error.message || "Error al registrar médico.")
@@ -118,7 +120,10 @@ export class DoctorManagementComponent implements OnInit {
         next: () => {
           this.alertService.success("Médico actualizado con éxito.")
           this.closeEditModal()
-          this.refreshDoctors$.next()
+          // Recargar la página para mostrar los cambios
+          setTimeout(() => {
+            window.location.reload()
+          }, 1000)
         },
         error: (err) => this.alertService.error("Error al actualizar médico."),
       })
@@ -145,12 +150,30 @@ export class DoctorManagementComponent implements OnInit {
         next: () => {
           this.alertService.success("Médico eliminado con éxito.")
           this.closeDeleteModal()
-          this.refreshDoctors$.next()
+          // Recargar la página para mostrar los cambios
+          setTimeout(() => {
+            window.location.reload()
+          }, 1000)
         },
         error: (err) => {
           this.alertService.error("Error al eliminar médico.")
           this.closeDeleteModal()
         },
       })
+  }
+
+  getAvatarColor(id: number): string {
+    const palette = [
+      "#4dabf7", // blue
+      "#69db7c", // green
+      "#ffd43b", // yellow
+      "#ffa94d", // orange
+      "#b197fc", // purple
+      "#63e6be", // teal
+      "#ff8787", // red
+      "#74c0fc", // light blue
+    ]
+    if (id === null || id === undefined) return palette[0]
+    return palette[Math.abs(id) % palette.length]
   }
 }

@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Doctor } from '../../../../shared/models/doctor.model';
 import { Specialty } from '../../../../shared/models/specialty.model';
 import { CatalogService } from '../../../../core/services/catalog.service';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ModalComponent } from '../../../../shared/components/modal/modal.component';
 
 
 @Component({
@@ -14,7 +15,8 @@ import { RouterLink } from '@angular/router';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    RouterLink
+    RouterLink,
+    ModalComponent
   ],
   templateUrl: './search-doctors.component.html',
   styleUrls: ['./search-doctors.component.css']
@@ -23,7 +25,13 @@ export class SearchDoctorsComponent implements OnInit {
 
   specialties$!: Observable<Specialty[]>;
   doctors$!: Observable<Doctor[]>;
+  enrichedAppointments$!: Observable<any[]>;
   filterForm!: FormGroup;
+  
+  // Modal properties
+  isDetailsModalVisible = false;
+  isCancelModalVisible = false;
+  selectedAppointmentForModal: any = null;
 
   constructor(private catalogService: CatalogService,
     private fb: FormBuilder
@@ -43,6 +51,8 @@ export class SearchDoctorsComponent implements OnInit {
   loadInitialData(): void {
     this.specialties$ = this.catalogService.getSpecialties();
     this.doctors$ = this.catalogService.getDoctors();
+    // Inicializar con datos vacíos para evitar errores
+    this.enrichedAppointments$ = of([]);
   }
 
   setupFilterListeners(): void {
@@ -58,5 +68,29 @@ export class SearchDoctorsComponent implements OnInit {
     });
 
     // La lógica para el filtro por nombre se puede añadir aquí despues
+  }
+
+  // Modal methods
+  openDetailsModal(item: any): void {
+    this.selectedAppointmentForModal = item;
+    this.isDetailsModalVisible = true;
+  }
+
+  closeDetailsModal(): void {
+    this.isDetailsModalVisible = false;
+    this.selectedAppointmentForModal = null;
+  }
+
+  openCancelModal(appointmentId: number): void {
+    this.isCancelModalVisible = true;
+  }
+
+  closeCancelModal(): void {
+    this.isCancelModalVisible = false;
+  }
+
+  confirmCancellation(): void {
+    // Implementar lógica de cancelación
+    this.closeCancelModal();
   }
 }
