@@ -1,0 +1,134 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Panel de Administración</h1>
+    <p>Bienvenido, aquí tienes un resumen del estado actual del sistema.</p>
+  </header>
+
+  <div *ngIf="stats$ | async as stats; else loading">
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="card-icon users">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-value">{{ stats.usersCount }}</span>
+          <span class="card-title">Usuarios Registrados</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="card-icon doctors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-value">{{ stats.doctorsCount }}</span>
+          <span class="card-title">Médicos Activos</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="card-icon appointments">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-value">{{ stats.todayAppointmentsCount }}</span>
+          <span class="card-title">Citas para Hoy</span>
+        </div>
+      </div>
+
+        <div class="stat-card">
+          <div class="card-icon specialties">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"></path></svg>
+          </div>
+          <div class="card-content">
+            <span class="card-value">{{ stats.specialtiesCount }}</span>
+            <span class="card-title">Especialidades</span>
+          </div>
+        </div>
+    </div>
+
+      <div class="subgrid">
+        <a routerLink="/admin-dashboard/doctors" class="quick-btn">
+          Gestionar Médicos
+        </a>
+        <a routerLink="/admin-dashboard/specialties" class="quick-btn">
+          Gestionar Especialidades
+        </a>
+        <a routerLink="/admin-dashboard/users" class="quick-btn">
+          Gestionar Usuarios
+        </a>
+      </div>
+
+      <section class="status-help">
+        <div class="status">
+          <span class="badge ok"></span>
+          <span>
+            Este mes: {{ stats.usersThisMonth || 0 }} usuarios nuevos,
+            {{ stats.newDoctorsThisMonth || 0 }} médicos nuevos,
+            {{ stats.newSpecialtiesThisMonth || 0 }} especialidades nuevas
+          </span>
+        </div>
+        <div class="links">
+          <a routerLink="/admin-dashboard/doctors" class="link">Gestionar Médicos</a>
+          <a routerLink="/admin-dashboard/specialties" class="link">Gestionar Especialidades</a>
+          <a routerLink="/admin-dashboard/users" class="link">Gestionar Usuarios</a>
+        </div>
+      </section>
+
+      <div class="tables">
+        <div class="table-card">
+          <h3>Últimos Médicos</h3>
+          <table>
+            <thead>
+              <tr><th>Nombre</th><th>Especialidad</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let d of (stats.recentDoctors || [])">
+                <td>Dr. {{ d.firstName }} {{ d.lastName }}</td>
+                <td>{{ d.specialty?.name || '-' }}</td>
+              </tr>
+              <tr *ngIf="(stats.recentDoctors || []).length === 0">
+                <td colspan="2" class="muted">Sin registros recientes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3>Últimas Especialidades</h3>
+          <table>
+            <thead>
+              <tr><th>Nombre</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of (stats.recentSpecialties || [])">
+                <td>{{ s.name }}</td>
+              </tr>
+              <tr *ngIf="(stats.recentSpecialties || []).length === 0">
+                <td class="muted">Sin registros recientes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card chart-card" *ngIf="(stats.usersByYear || []).length > 0">
+          <h3>Usuarios registrados por año</h3>
+          <div class="chart">
+            <div
+              class="bar"
+              *ngFor="let item of stats.usersByYear"
+              [style.height.%]="(item.count / (stats.usersByYear | max:'count')) * 100"
+              [title]="item.year + ': ' + item.count"
+            >
+              <span class="bar-label">{{ item.year }}</span>
+              <span class="bar-value">{{ item.count }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <ng-template #loading>
+    <p>Cargando estadísticas...</p>
+  </ng-template>
+</div>

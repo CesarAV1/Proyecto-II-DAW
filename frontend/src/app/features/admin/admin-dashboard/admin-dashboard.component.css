@@ -1,0 +1,223 @@
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+}
+
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: #333;
+}
+
+.dashboard-header p {
+  font-size: 16px;
+  color: #888;
+  margin: 0;
+}
+
+/* --- Cuadrícula de Tarjetas de Estadísticas --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Colores para cada tipo de tarjeta */
+.card-icon.users {
+  background-color: #007bff; /* Azul */
+}
+.card-icon.doctors {
+  background-color: #28a745; /* Verde */
+}
+.card-icon.appointments {
+  background-color: #ffc107; /* Amarillo */
+}
+.card-icon.specialties {
+  background-color: #17a2b8; /* Celeste */
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-value {
+  font-size: 34px;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.2;
+}
+
+.card-title {
+  font-size: 16px;
+  color: #555;
+}
+
+/* Acciones rápidas y estado del sistema */
+.subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: #fff;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.quick-btn:hover {
+  background: #f5f9ff;
+  box-shadow: 0 4px 14px rgba(0, 123, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.status-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 6px;
+}
+
+.status .badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.status .badge.ok { background: #28a745; }
+.status .badge.warn { background: #ffc107; }
+.status .badge.err { background: #dc3545; }
+
+.status .muted { color: #888; font-size: 12px; margin-left: 8px; }
+
+.links { display: flex; gap: 12px; }
+.links .link { color: #007bff; text-decoration: none; font-weight: 500; }
+.links .link:hover { text-decoration: underline; }
+
+/* Tablas recientes */
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.table-card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.table-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  font-size: 12px;
+  color: #888;
+  border-bottom: 1px solid #eef0f2;
+  padding-bottom: 8px;
+}
+tbody td {
+  padding: 10px 0;
+  border-bottom: 1px dashed #f0f2f4;
+  font-size: 14px;
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* Bar chart */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 160px;
+}
+
+.chart .bar {
+  position: relative;
+  flex: 1 1 50px;
+  background: linear-gradient(180deg, #4dabf7, #1971c2);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 6px 14px rgba(25, 113, 194, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.chart .bar:hover { transform: translateY(-2px); }
+
+.bar-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: 12px;
+  color: #666;
+}
+
+.bar-value {
+  position: absolute;
+  top: -22px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1971c2;
+}
+
+/* Depth improvements */
+.stat-card, .table-card {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}

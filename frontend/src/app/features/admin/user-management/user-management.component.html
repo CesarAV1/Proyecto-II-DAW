@@ -1,0 +1,105 @@
+<div class="container">
+  <header class="page-header">
+    <h1>Gestión de Usuarios</h1>
+    <p>Consulta y gestiona las cuentas de todos los usuarios del sistema.</p>
+  </header>
+
+  <div class="content-card">
+    <div class="filter-bar" [formGroup]="filterForm">
+      <div class="form-group">
+        <input type="text" placeholder="Buscar por nombre o correo..." formControlName="searchTerm">
+      </div>
+      <div class="form-group">
+        <select formControlName="role">
+          <option value="">Filtrar por rol</option>
+          <option value="ROLE_ADMIN">Administrador</option>
+          <option value="ROLE_MEDICO">Médico</option>
+          <option value="ROLE_PACIENTE">Paciente</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="users$ | async as users; else loading">
+          <tr *ngFor="let user of users">
+            <td>{{ user.firstName }} {{ user.lastName }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span *ngFor="let role of user.roles" class="role-badge" [ngClass]="role.name.replace('ROLE_', '').toLowerCase()">
+                {{ role.name.replace('ROLE_', '') }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="user.enabled ? 'active' : 'inactive'">
+                {{ user.enabled ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td>
+              <div class="item-actions">
+                <button class="btn-icon edit" title="Editar" (click)="openEditModal(user)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+                <button class="btn-icon delete" [title]="user.enabled ? 'Desactivar' : 'Activar'" (click)="openDeleteModal(user)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="users.length === 0">
+            <td colspan="5" class="no-items-row">No se encontraron usuarios con los filtros aplicados.</td>
+          </tr>
+        </tbody>
+        <ng-template #loading>
+            <tbody>
+                <tr><td colspan="5" class="no-items-row">Cargando usuarios...</td></tr>
+            </tbody>
+        </ng-template>
+      </table>
+    </div>
+  </div>
+</div>
+
+<app-modal [isVisible]="isEditModalVisible" (close)="closeEditModal()">
+  <h2 modal-title>Editar Usuario</h2>
+  <div modal-body>
+    <form [formGroup]="editForm" (ngSubmit)="onUpdateUser()">
+      <div class="form-group">
+        <label for="edit-firstName">Nombre(s)</label>
+        <input id="edit-firstName" type="text" formControlName="firstName">
+      </div>
+      <div class="form-group">
+        <label for="edit-lastName">Apellido(s)</label>
+        <input id="edit-lastName" type="text" formControlName="lastName">
+      </div>
+      <div class="form-group">
+        <label for="edit-email">Correo Electrónico</label>
+        <input id="edit-email" type="email" formControlName="email">
+      </div>
+    </form>
+  </div>
+  <div modal-footer>
+    <button class="btn-secondary" (click)="closeEditModal()">Cancelar</button>
+    <button class="btn-primary" (click)="onUpdateUser()" [disabled]="editForm.invalid">Guardar Cambios</button>
+  </div>
+</app-modal>
+
+<app-modal [isVisible]="isDeleteModalVisible" (close)="closeDeleteModal()">
+    <h2 modal-title>Confirmar Cambio de Estado</h2>
+    <div modal-body *ngIf="userToDeactivate">
+      <p>¿Estás seguro de que deseas <strong>{{ userToDeactivate.enabled ? 'desactivar' : 'activar' }}</strong> al usuario "<strong>{{ userToDeactivate.firstName }} {{ userToDeactivate.lastName }}</strong>"?</p>
+    </div>
+    <div modal-footer>
+      <button class="btn-primary" (click)="closeDeleteModal()">No, volver</button>
+      <button class="btn-secondary" (click)="confirmDeactivation()">Sí, confirmar</button>
+    </div>
+</app-modal>

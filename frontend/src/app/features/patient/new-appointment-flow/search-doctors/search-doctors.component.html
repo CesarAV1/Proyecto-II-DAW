@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Buscar Especialista</h1>
+    <p>Encuentra el médico adecuado para ti.</p>
+  </div>
+
+  <div class="filter-bar" [formGroup]="filterForm">
+    <div class="form-group">
+      <label for="doctor-name">Buscar por nombre</label>
+      <input id="doctor-name" type="text" placeholder="Ej: Dr. Juan Perez" formControlName="doctorName">
+    </div>
+    <div class="form-group">
+      <label for="specialty">Filtrar por especialidad</label>
+      <select id="specialty" formControlName="specialty">
+        <option value="">Todas las especialidades</option>
+        <option *ngFor="let specialty of specialties$ | async" [value]="specialty.id">
+          {{ specialty.name }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="results-grid" *ngIf="doctors$ | async as doctors">
+    <div *ngFor="let doctor of doctors" class="doctor-card">
+      <div class="doctor-avatar">
+        <span>{{ doctor.firstName.charAt(0) }}{{ doctor.lastName.charAt(0) }}</span>
+      </div>
+      <div class="doctor-info">
+        <h3 class="doctor-name">Dr. {{ doctor.firstName }} {{ doctor.lastName }}</h3>
+        <p class="doctor-specialty">{{ doctor.specialty.name }}</p>
+      </div>
+      <button class="btn-primary" [routerLink]="['/patient-dashboard/select-schedule', doctor.id]">
+        Seleccionar Horario
+      </button>
+    </div>
+  </div>
+</div>
