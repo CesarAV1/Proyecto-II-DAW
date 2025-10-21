@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Mi Agenda Diaria</h1>
+  </div>
+
+  <div class="agenda-layout">
+    <div class="daily-agenda-container">
+      <div class="date-navigator">
+        <button class="nav-arrow" (click)="changeDay(-1)">&lt;</button>
+        <h2 class="current-date">{{ (selectedDate$ | async) | date:'EEEE, d \'de\' MMMM, yyyy':'':'es-PE' }}</h2>
+        <button class="nav-arrow" (click)="changeDay(1)">&gt;</button>
+      </div>
+
+      <div class="appointments-list" *ngIf="enrichedAppointments$ | async as appointments; else loading">
+        <div *ngIf="appointments.length > 0; else noAppointments">
+          <div *ngFor="let item of appointments" class="appointment-item" (click)="openDetailsModal(item)">
+            <div class="patient-avatar">
+              <span>{{ item.patient.firstName.charAt(0) }}{{ item.patient.lastName.charAt(0) }}</span>
+            </div>
+            <div class="appointment-info">
+              <span class="patient-name">{{ item.patient.firstName }} {{ item.patient.lastName }}</span>
+              <span class="time-range">{{ item.appointment.time }}</span>
+            </div>
+            <span class="status-badge" [ngClass]="item.appointment.status">{{ item.appointment.status }}</span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #loading><p class="message">Cargando agenda...</p></ng-template>
+      <ng-template #noAppointments>
+        <div class="no-appointments"><p>No tienes citas programadas para este día.</p></div>
+      </ng-template>
+    </div>
+
+    <div class="calendar-container">
+      <mat-calendar [selected]="selectedDate$ | async" (selectedChange)="onDateChange($event)"></mat-calendar>
+    </div>
+  </div>
+</div>
+
+<app-modal [isVisible]="isDetailsModalVisible" (close)="closeDetailsModal()">
+  <h2 modal-title>Detalles de la Cita</h2>
+  
+  <div modal-body *ngIf="selectedAppointmentForModal as item">
+    <div class="details-section">
+      <h4>Información del Paciente</h4>
+      <div class="patient-info-modal">
+        <div class="patient-avatar small">
+          <span>{{ item.patient.firstName.charAt(0) }}{{ item.patient.lastName.charAt(0) }}</span>
+        </div>
+        <div class="patient-details">
+          <span class="patient-name">{{ item.patient.firstName }} {{ item.patient.lastName }}</span>
+          <span class="patient-email">{{ item.patient.email }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-section">
+      <h4>Detalles de la Cita</h4>
+      <div class="appointment-details-modal" *ngIf="doctor">
+        <span><strong>Fecha:</strong> {{ item.appointment.date | date:'fullDate':'':'es-PE' }}</span>
+        <span><strong>Hora:</strong> {{ item.appointment.time }}</span>
+        <span><strong>Especialidad:</strong> {{ doctor.specialty.name }}</span>
+      </div>
+    </div>
+
+    <div class="details-section">
+      <h4>Gestionar Estado</h4>
+      <div class="status-actions">
+        <button *ngIf="item.appointment.status === 'PENDIENTE'" class="btn-status confirm" (click)="updateStatus('CONFIRMADA')">Confirmar Cita</button>
+        <button *ngIf="item.appointment.status === 'CONFIRMADA'" class="btn-status complete" (click)="updateStatus('COMPLETADA')">Marcar como Completada</button>
+        <button *ngIf="item.appointment.status === 'PENDIENTE' || item.appointment.status === 'CONFIRMADA'" class="btn-status cancel" (click)="updateStatus('CANCELADA')">Cancelar Cita</button>
+      </div>
+    </div>
+  </div>
+</app-modal>

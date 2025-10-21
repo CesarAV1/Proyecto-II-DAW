@@ -1,0 +1,93 @@
+.patient-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  height: 64px;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.2s;
+}
+
+.logo-section:hover {
+  opacity: 0.8;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-family: "Poppins", sans-serif;
+}
+
+.user-menu-section {
+  display: flex;
+  align-items: center;
+}
+
+.user-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.user-menu-button:hover {
+  background-color: #f5f5f5;
+}
+
+.user-greeting {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.layout-content {
+  padding-top: 80px;
+  padding-left: 20px;
+  padding-right: 20px;
+  min-height: calc(100vh - 80px);
+  background: #f8f9fa;
+}
+
+@media (max-width: 768px) {
+  .user-greeting {
+    display: none;
+  }
+}

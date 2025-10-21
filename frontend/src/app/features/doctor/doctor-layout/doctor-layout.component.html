@@ -1,0 +1,23 @@
+<app-header />
+
+<nav class="secondary-nav">
+  <div class="nav-container">
+    <a 
+      routerLink="./" 
+      routerLinkActive="active" 
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="nav-link">
+      Mi Agenda
+    </a>
+    <a 
+      routerLink="./schedule-management" 
+      routerLinkActive="active" 
+      class="nav-link">
+      Gestionar Horarios
+    </a>
+  </div>
+</nav>
+
+<main class="layout-content">
+  <router-outlet />
+</main>
