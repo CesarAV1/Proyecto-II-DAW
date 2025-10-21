@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+  padding: 2rem;
+  background: #f4f7fb;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+/* ===== CONTENEDOR ===== */
+.clinic-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 2rem;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== HEADER ===== */
+.clinic-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.btn-back {
+  border: none;
+  background: #0284c7;
+  color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background: #0369a1;
+  transform: translateY(-2px);
+}
+
+.header-content {
+  flex: 1;
+  text-align: center;
+}
+
+.header-content h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 4px;
+}
+
+.header-content p {
+  font-size: 1rem;
+  color: #64748b;
+}
+
+/* ===== FILTROS ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.filter-group select,
+.filter-group input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ccd;
+  background: #fff;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input[type="date"]:focus {
+  border-color: #0284c7;
+  outline: none;
+  box-shadow: 0 0 6px rgba(2,132,199,0.2);
+}
+
+/* ===== GRID DE CITAS HORIZONTAL ===== */
+.appointments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 por fila */
+  gap: 20px;
+}
+
+/* ===== TARJETAS ===== */
+.appointment-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 240px;
+}
+
+.appointment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(2,132,199,0.25);
+}
+
+/* ===== ENCABEZADO DOCTOR ===== */
+.appointment-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.doctor-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.doctor-info h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.doctor-info .specialty {
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+/* ===== DETALLES ===== */
+.appointment-details p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+}
+
+/* ===== ESTADO ===== */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #fff;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.status-badge.PENDIENTE { background: #facc15; }
+.status-badge.COMPLETADA { background: #16a34a; }
+.status-badge.CANCELADA { background: #dc2626; }
+
+/* ===== NO CITAS ===== */
+.no-appointments {
+  text-align: center;
+  color: #64748b;
+  font-size: 1.1rem;
+  padding: 50px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .appointments {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .appointments {
+    grid-template-columns: 1fr;
+  }
+
+  .header-content h1,
+  .header-content p {
+    text-align: center;
+  }
+
+  .btn-back {
+    margin: 0 auto;
+  }
+}

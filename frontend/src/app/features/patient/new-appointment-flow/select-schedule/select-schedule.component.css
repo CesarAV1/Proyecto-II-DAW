@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:host {
+  font-family: 'Poppins', sans-serif;
+  display: block;
+  background-color: #f4f7fb;
+  min-height: 100vh;
+  padding: 20px;
+  color: #1a1a1a;
+}
+
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+
+/* --- Header centrado para seleccionar fecha --- */
+.page-header {
+  text-align: center; /* centra h1 y p */
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+  color: #0369a1;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* --- Layout Principal --- */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+}
+
+/* --- Columna Izquierda --- */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.doctor-summary-card {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(2,132,199,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doctor-summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(2,132,199,0.25);
+}
+
+.doctor-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+  transition: transform 0.3s ease;
+}
+
+.doctor-summary-card:hover .doctor-avatar {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.doctor-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #0f172a;
+}
+
+.doctor-specialty {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* --- Botón Volver --- */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background-color: #6c757d;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* --- Columna Derecha --- */
+.right-column {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.right-column h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #0369a1;
+}
+
+/* --- Slots --- */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+.slot-btn {
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: 1px solid #0284c7;
+  color: #0284c7;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slot-btn:hover {
+  background-color: #e0f2fe;
+}
+
+.slot-btn.active {
+  background-color: #0284c7;
+  color: #fff;
+}
+
+.slot-btn:disabled {
+  border-color: #e2e8f0;
+  background-color: #f1f5f9;
+  color: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* --- Footer de acciones --- */
+.actions-footer {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.btn-primary {
+  padding: 12px 25px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #0284c7, #0ea5e9);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2,132,199,0.25);
+}
+
+.btn-secondary {
+  padding: 12px 25px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  background-color: #6c757d;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* --- Mensajes de info --- */
+.info-text {
+  color: #64748b;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 22px;
+  }
+}

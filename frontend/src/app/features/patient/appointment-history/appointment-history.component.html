@@ -1,0 +1,82 @@
+<div class="clinic-container">
+  <header class="clinic-header">
+    <button class="btn-back" (click)="goBack()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </button>
+    <div class="header-content">
+      <h1>Mi Historial de Citas</h1>
+      <p>Consulta todas tus citas médicas agendadas, pasadas y canceladas.</p>
+    </div>
+  </header>
+
+  <section class="filters" [formGroup]="filterForm">
+    <div class="filter-group">
+      <label for="specialty">Especialidad</label>
+      <select id="specialty" formControlName="specialty">
+        <option value="">Todas</option>
+        <option *ngFor="let specialty of specialties$ | async" [value]="specialty.id">
+          {{ specialty.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="date">Fecha</label>
+      <input type="date" id="date" formControlName="date">
+    </div>
+
+    <div class="filter-group">
+      <label for="status">Estado</label>
+      <select id="status" formControlName="status">
+        <option value="">Todos</option>
+        <option value="PENDIENTE">Pendiente</option>
+        <option value="COMPLETADA">Completada</option>
+        <option value="CANCELADA">Cancelada</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="appointments">
+    <ng-container *ngIf="filteredAppointments$ | async as items; else noHistory">
+      <ng-container *ngIf="items.length > 0; else noHistoryFound">
+        <div *ngFor="let item of items" class="appointment-card">
+          <div class="appointment-header">
+            <div class="doctor-avatar">
+              <span>{{ item.doctor.firstName.charAt(0) }}{{ item.doctor.lastName.charAt(0) }}</span>
+            </div>
+            <div class="doctor-info">
+              <h3>Dr. {{ item.doctor.firstName }} {{ item.doctor.lastName }}</h3>
+              <p class="specialty">{{ item.specialty.name }}</p>
+            </div>
+          </div>
+
+          <div class="appointment-details">
+            <p><strong>Fecha:</strong> {{ item.appointment.date | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Hora:</strong> {{ item.appointment.time }}</p>
+            <p><strong>Estado:</strong>
+              <span class="status-badge" [ngClass]="item.appointment.status">
+                {{ item.appointment.status }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <ng-template #noHistory>
+      <div class="no-appointments">
+        <p>No tienes citas en tu historial.</p>
+      </div>
+    </ng-template>
+
+    <ng-template #noHistoryFound>
+      <div class="no-appointments">
+        <p>No se encontraron citas que coincidan con los filtros seleccionados.</p>
+      </div>
+    </ng-template>
+  </section>
+</div>
