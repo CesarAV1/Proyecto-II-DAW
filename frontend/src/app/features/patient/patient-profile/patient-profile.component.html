@@ -1,0 +1,285 @@
+<div class="profile-wrapper">
+  <div class="profile-hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="logo-icon-large">M</div>
+        <div class="hero-text">
+          <h1>Mi Perfil</h1>
+          <p>Completa tu información médica para una mejor atención</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button *ngIf="!isEditing" class="btn-edit-modern" (click)="toggleEdit()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Editar Perfil
+        </button>
+        <button *ngIf="isEditing" class="btn-cancel-modern" (click)="toggleEdit()">
+          Cancelar
+        </button>
+        <button *ngIf="isEditing" class="btn-save-modern" (click)="saveProfile()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Guardar Cambios
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-content">
+    <div class="info-card">
+      <div class="card-header">
+        <div class="card-icon personal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h2>Información Personal</h2>
+      </div>
+      <div class="card-body">
+        <div class="input-row">
+          <div class="input-group">
+            <label>Nombres *</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.firstName"
+              [disabled]="!isEditing"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Apellidos *</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.lastName"
+              [disabled]="!isEditing"
+              class="modern-input"
+            />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Correo Electrónico</label>
+            <input
+              type="email"
+              [(ngModel)]="profile.email"
+              disabled
+              class="modern-input readonly"
+            />
+            <span class="input-hint">El correo no se puede modificar</span>
+          </div>
+          <div class="input-group">
+            <label>Teléfono *</label>
+            <input
+              type="tel"
+              [(ngModel)]="profile.phone"
+              [disabled]="!isEditing"
+              placeholder="Ej: +51 987 654 321"
+              class="modern-input"
+            />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Fecha de Nacimiento *</label>
+            <input
+              type="date"
+              [(ngModel)]="profile.dateOfBirth"
+              [disabled]="!isEditing"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Género *</label>
+            <select
+              [(ngModel)]="profile.gender"
+              [disabled]="!isEditing"
+              class="modern-input"
+            >
+              <option value="">Seleccionar...</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <div class="card-icon location">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <h2>Dirección</h2>
+      </div>
+      <div class="card-body">
+        <div class="input-row">
+          <div class="input-group full">
+            <label>Dirección Completa *</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.address"
+              [disabled]="!isEditing"
+              placeholder="Ej: Av. Los Olivos 456, Dpto 302"
+              class="modern-input"
+            />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Ciudad *</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.city"
+              [disabled]="!isEditing"
+              placeholder="Ej: Lima"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Departamento</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.state"
+              [disabled]="!isEditing"
+              placeholder="Ej: Lima"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Código Postal</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.zipCode"
+              [disabled]="!isEditing"
+              placeholder="Ej: 15001"
+              class="modern-input"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card medical">
+      <div class="card-header">
+        <div class="card-icon health">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <h2>Información Médica</h2>
+      </div>
+      <div class="card-body">
+        <div class="input-row">
+          <div class="input-group">
+            <label>Tipo de Sangre *</label>
+            <select
+              [(ngModel)]="profile.bloodType"
+              [disabled]="!isEditing"
+              class="modern-input"
+            >
+              <option value="">Seleccionar...</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group full">
+            <label>Alergias</label>
+            <textarea
+              [(ngModel)]="profile.allergies"
+              [disabled]="!isEditing"
+              class="modern-textarea"
+              rows="3"
+              placeholder="Ej: Penicilina, Polen de árboles, Mariscos"
+            ></textarea>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group full">
+            <label>Condiciones Crónicas</label>
+            <textarea
+              [(ngModel)]="profile.chronicConditions"
+              [disabled]="!isEditing"
+              class="modern-textarea"
+              rows="3"
+              placeholder="Ej: Diabetes tipo 2, Hipertensión arterial"
+            ></textarea>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group full">
+            <label>Medicamentos Actuales</label>
+            <textarea
+              [(ngModel)]="profile.currentMedications"
+              [disabled]="!isEditing"
+              class="modern-textarea"
+              rows="3"
+              placeholder="Ej: Metformina 850mg (2 veces al día), Losartán 50mg (1 vez al día)"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card emergency">
+      <div class="card-header">
+        <div class="card-icon alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </div>
+        <h2>Contacto de Emergencia</h2>
+      </div>
+      <div class="card-body">
+        <div class="input-row">
+          <div class="input-group">
+            <label>Nombre Completo *</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.emergencyContactName"
+              [disabled]="!isEditing"
+              placeholder="Ej: María García López"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Teléfono *</label>
+            <input
+              type="tel"
+              [(ngModel)]="profile.emergencyContactPhone"
+              [disabled]="!isEditing"
+              placeholder="Ej: +51 987 123 456"
+              class="modern-input"
+            />
+          </div>
+          <div class="input-group">
+            <label>Relación</label>
+            <input
+              type="text"
+              [(ngModel)]="profile.emergencyContactRelation"
+              [disabled]="!isEditing"
+              placeholder="Ej: Madre, Esposo/a, Hermano/a"
+              class="modern-input"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

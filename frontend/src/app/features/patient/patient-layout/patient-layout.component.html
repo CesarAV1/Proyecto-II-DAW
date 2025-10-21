@@ -1,0 +1,32 @@
+<header class="patient-header">
+  <div class="header-container">
+    <div class="logo-section" style="cursor: default;">
+      <div class="logo-icon">
+        <span class="logo-text">M</span>
+      </div>
+      <span class="logo-name">MediCitas</span>
+    </div>
+
+    <div class="user-menu-section">
+      <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+        <span class="user-greeting">Bienvenido, {{ userName }}</span>
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" class="user-dropdown">
+        <button mat-menu-item routerLink="/patient-dashboard/profile">
+          <mat-icon>person</mat-icon>
+          <span>Mi Perfil</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Cerrar Sesión</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</header>
+
+<main class="layout-content">
+  <router-outlet />
+</main>
