@@ -1,0 +1,65 @@
+:host {
+  font-family: "Poppins", sans-serif;
+}
+
+.secondary-nav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+  z-index: 999;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-link {
+  padding: 18px 28px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 3px;
+  background: white;
+  border-radius: 3px 3px 0 0;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active::before {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.layout-content {
+  padding-top: 130px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
