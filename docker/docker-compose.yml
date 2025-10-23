@@ -1,0 +1,128 @@
+services:
+  # --- BASES DE DATOS ---
+  auth-db:
+    image: postgres:15-alpine
+    container_name: auth-db
+    ports: ["5431:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=auth_db
+    volumes: ["auth_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+  catalog-db:
+    image: postgres:15-alpine
+    container_name: catalog-db
+    ports: ["5432:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=catalog_db
+    volumes: ["catalog_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+  appointment-db:
+    image: postgres:15-alpine
+    container_name: appointment-db
+    ports: ["5433:5432"]
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=appointment_db
+    volumes: ["appointment_db_data:/var/lib/postgresql/data"]
+    networks: ["citas-network"]
+
+  # --- SISTEMA DE MENSAJERÍA ---
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    ports: ["5672:5672", "15672:15672"]
+    networks: ["citas-network"]
+
+  # --- KAFKA CON ZOOKEEPER  ---
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    container_name: zookeeper
+    networks: ["citas-network"]
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    container_name: kafka
+    depends_on: ["zookeeper"]
+    ports: ["9092:9092"]
+    networks: ["citas-network"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  # --- OBSERVABILIDAD ---
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    network_mode: "host"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports: ["3000:3000"]
+    volumes: ["grafana_data:/var/lib/grafana"]
+    networks: ["citas-network"]
+
+  # --- ELK ---
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.9.0
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - citas-network
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.9.0
+    container_name: logstash
+    depends_on:
+      - elasticsearch
+    ports:
+      - "5000:5000/tcp"
+      - "5000:5000/udp"
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline/
+    networks:
+      - citas-network
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.9.0
+    container_name: kibana
+    depends_on:
+      - elasticsearch
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    networks:
+      - citas-network
+
+# --- RED Y VOLÚMENES ---
+networks:
+  citas-network:
+    driver: bridge
+
+volumes:
+  auth_db_data:
+  catalog_db_data:
+  appointment_db_data:
+  grafana_data:
+  elasticsearch_data:
